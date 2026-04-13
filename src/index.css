@@ -1,0 +1,41 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: #08080f;
+    color: #e8e8f0;
+    font-family: 'Outfit', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(99,102,241,0.3); border-radius: 4px; }
+  input[type=range] { accent-color: #6366f1; }
+}
+
+@layer components {
+  .card {
+    @apply bg-bg-2 border border-border rounded-xl;
+  }
+  .card-inner {
+    @apply bg-bg-3 border border-border rounded-lg;
+  }
+  .btn-primary {
+    @apply bg-accent hover:bg-accent-dim text-white font-medium px-4 py-2 rounded-lg 
+           transition-all duration-150 active:scale-95 text-sm;
+  }
+  .btn-ghost {
+    @apply border border-border hover:border-border-2 text-gray-400 hover:text-white 
+           font-medium px-4 py-2 rounded-lg transition-all duration-150 text-sm;
+  }
+  .label {
+    @apply text-xs text-gray-500 font-mono uppercase tracking-widest;
+  }
+  .score-ring {
+    filter: drop-shadow(0 0 12px rgba(99,102,241,0.4));
+  }
+}
